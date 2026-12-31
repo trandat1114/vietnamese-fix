@@ -72,7 +72,7 @@ fn put(target: &mut [u16], text: &str) {
     }
 }
 
-/// A white V on a rounded square; `colour` is blue, green, red.
+/// A white upside-down V on a rounded square; `colour` is blue, green, red.
 fn icon(colour: [u8; 3]) -> Result<HICON> {
     let mut pixels = [0u8; SIZE * SIZE * 4];
     for (i, pixel) in pixels.as_chunks_mut::<4>().0.iter_mut().enumerate() {
@@ -81,7 +81,7 @@ fn icon(colour: [u8; 3]) -> Result<HICON> {
         let corner = |v: f32| ((v - half).abs() - (half - 8.0)).max(0.0);
         let inside = (8.0 - corner(x).hypot(corner(y))).clamp(0.0, 1.0);
         let stroke =
-            distance(x, y, (8.5, 8.5), (16.0, 24.0)).min(distance(x, y, (23.5, 8.5), (16.0, 24.0)));
+            distance(x, y, (8.5, 23.5), (16.0, 8.0)).min(distance(x, y, (23.5, 23.5), (16.0, 8.0)));
         let white = (3.0 - stroke).clamp(0.0, 1.0);
         for (channel, base) in pixel.iter_mut().zip(colour) {
             *channel = (f32::from(base) + (255.0 - f32::from(base)) * white) as u8;

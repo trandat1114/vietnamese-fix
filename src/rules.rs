@@ -5,6 +5,9 @@ use std::{fs, io};
 
 use serde::{Deserialize, Serialize};
 
+/// Seen repeating or losing letters with the Windows keyboard. In VS Code it is the terminal.
+const DEFAULT: [&str; 2] = ["Discord.exe", "Code.exe"];
+
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 struct File {
     apps: Vec<String>,
@@ -18,7 +21,7 @@ pub struct Rules {
 impl Rules {
     /// The flag is set when the file could not be read; it is then kept as `rules.json.bad`.
     pub fn load(path: PathBuf) -> (Self, bool) {
-        let apps = vec!["Discord.exe".to_owned()];
+        let apps = DEFAULT.map(str::to_owned).to_vec();
         let text = match fs::read_to_string(&path) {
             Ok(text) => text,
             Err(error) => {
@@ -89,6 +92,7 @@ mod tests {
         assert!(rules.contains("discord.EXE") && !broken);
         assert!(rules.toggle("Zalo.exe").unwrap());
         assert!(!rules.toggle("discord.exe").unwrap());
+        assert!(!rules.toggle("Code.exe").unwrap());
         assert_eq!(Rules::load(path.clone()).0.apps, ["Zalo.exe"]);
 
         // An empty list stays empty instead of going back to Discord.

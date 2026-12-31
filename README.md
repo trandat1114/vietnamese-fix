@@ -1,20 +1,49 @@
 # VietnameseFix
 
-Chạy kèm bộ gõ Vietnamese Telex của Windows, sửa lỗi mất và lặp chữ trong Discord và những ứng dụng bạn chọn. Bàn phím vẫn để VIE.
+Chạy kèm bộ gõ Vietnamese Telex của Windows, sửa lỗi mất và lặp chữ trong Discord, terminal của VS Code và những ứng dụng bạn chọn. Bàn phím vẫn để VIE.
+
+## Sửa được gì
+
+Bộ gõ Telex của Windows giữ từ đang gõ ở trạng thái "chưa chốt" cho tới khi nhấn cách. Một số ứng dụng xử lý sai trạng thái này. VietnameseFix gửi thẳng chữ đã có dấu, nên ứng dụng không gặp nó nữa.
+
+| Lỗi | Gặp ở | Chỉ có bộ gõ Windows | Có VietnameseFix |
+|---|---|---|---|
+| Lặp ký tự đầu, mất dấu cách | Ô chat Discord | `cconmefo trèo cây` | `con mèo trèo cây` |
+| Lặp và dính cả đoạn vừa gõ | Terminal trong VS Code, thử với Claude Code | `iếngvieetjcon gvieetjconmefo` | `con mèo trèo cây` |
+| Chữ chưa vào ứng dụng cho tới khi nhấn cách | Ứng dụng chỉ đọc chữ đã chốt, thử với ô nhập WinForms | gõ `caif`, ứng dụng đọc được chuỗi rỗng | `cài` |
+
+Đã thử ngày 31/12/2026 trên Windows 11 với bàn phím Vietnamese Telex:
+
+| Ứng dụng | Chỉ có bộ gõ Windows | Có VietnameseFix |
+|---|---|---|
+| Discord | Lỗi | Đúng, có sẵn trong danh sách |
+| Terminal của VS Code | Lỗi | Đúng, có sẵn trong danh sách |
+| Ô soạn code của VS Code | Đúng | Đúng |
+| Windows Terminal | Đúng | Đúng, không cần thêm |
+| Excel | Đúng | Đúng, không cần thêm |
+| Thanh địa chỉ Edge | Chưa thử | Đúng |
+
+Ứng dụng khác chưa được thử, nhưng thêm vào danh sách được bằng phím tắt.
+
+Không sửa được:
+
+- Lỗi của Unikey, EVKey và các bộ gõ khác. VietnameseFix chỉ dành cho bộ gõ có sẵn của Windows, và chỉ kiểu Telex.
+- Từ tiếng Anh bị bỏ dấu, ví dụ `test` thành `tét`. Đó là quy tắc Telex: gõ `tesst` để có `test`.
 
 ## Cài đặt
 
-Chạy `VietnameseFix-0.2.0-setup.exe`. Không cần quyền admin. File chưa ký số nên Windows có thể cảnh báo.
+Chưa có bản tải sẵn. Tự đóng gói theo mục [Build](#build), rồi chạy file trong `target\installer`. Không cần quyền admin. File chưa ký số nên Windows có thể cảnh báo.
 
 Cài bản mới đè lên bản cũ được, kể cả khi chương trình đang chạy. Gỡ trong Settings > Apps; danh sách ứng dụng của bạn được giữ lại.
+
 ## Dùng
 
-Mở VietnameseFix từ Start. Biểu tượng chữ V hiện ở khay hệ thống: xanh là đang sửa cho ứng dụng phía trước, xám là không can thiệp.
+Mở VietnameseFix từ Start. Biểu tượng chữ V ngược hiện ở khay hệ thống: xanh là đang sửa cho ứng dụng phía trước, xám là không can thiệp.
 
 - **Thêm hoặc bỏ ứng dụng:** mở ứng dụng đó rồi nhấn `Ctrl+Alt+Shift+V`. Nên nhấn trước khi gõ, đừng nhấn giữa một từ.
 - **Menu:** nhấp vào biểu tượng để thêm hoặc bỏ ứng dụng, tạm dừng, bật khởi động cùng Windows, hoặc thoát.
 
-Danh sách nằm ở `%APPDATA%\VietnameseFix\rules.json`, ban đầu chỉ có Discord. Sửa file bằng tay thì phải mở lại chương trình.
+Danh sách nằm ở `%APPDATA%\VietnameseFix\rules.json`, ban đầu có Discord và VS Code. Sửa file bằng tay thì phải mở lại chương trình.
 
 Phím chỉ được nhận khi ứng dụng trong danh sách ở phía trước. Không ghi phím ra file, không kết nối mạng.
 
@@ -33,6 +62,8 @@ Phím chỉ được nhận khi ứng dụng trong danh sách ở phía trước
 `tests/windows-telex.tsv` là kết quả ghi lại từ bộ gõ Windows; phần ghép dấu phải khớp với toàn bộ file này.
 
 ## Build
+
+Cần Rust và Visual Studio Build Tools (C++).
 
     cargo test
     cargo build --release
