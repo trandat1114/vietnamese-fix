@@ -1,6 +1,6 @@
 # VietnameseFix
 
-Chạy kèm bộ gõ Vietnamese Telex của Windows, sửa lỗi mất và lặp chữ trong Discord, terminal của VS Code và những ứng dụng bạn chọn. Bàn phím vẫn để VIE.
+Chạy kèm bộ gõ Vietnamese Telex của Windows, sửa lỗi mất và lặp chữ trong Discord, ChatGPT trên trình duyệt, terminal của VS Code và những ứng dụng bạn chọn. Bàn phím vẫn để VIE.
 
 ## Sửa được gì
 
@@ -9,6 +9,7 @@ Bộ gõ Telex của Windows giữ từ đang gõ ở trạng thái "chưa chố
 | Lỗi | Gặp ở | Chỉ có bộ gõ Windows | Có VietnameseFix |
 |---|---|---|---|
 | Lặp ký tự đầu, mất dấu cách | Ô chat Discord | `cconmefo trèo cây` | `con mèo trèo cây` |
+| Lặp ký tự đầu, mất dấu cách | Ô chat ChatGPT, thử trên Edge | `llàmvieecj` | `làm việc` |
 | Lặp và dính cả đoạn vừa gõ | Terminal trong VS Code, thử với Claude Code | `iếngvieetjcon gvieetjconmefo` | `con mèo trèo cây` |
 | Chữ chưa vào ứng dụng cho tới khi nhấn cách | Ứng dụng chỉ đọc chữ đã chốt, thử với ô nhập WinForms | gõ `caif`, ứng dụng đọc được chuỗi rỗng | `cài` |
 
@@ -17,13 +18,14 @@ Bộ gõ Telex của Windows giữ từ đang gõ ở trạng thái "chưa chố
 | Ứng dụng | Chỉ có bộ gõ Windows | Có VietnameseFix |
 |---|---|---|
 | Discord | Lỗi | Đúng, có sẵn trong danh sách |
+| ChatGPT trên Edge, đã đăng nhập | Lỗi | Đúng, có sẵn trong danh sách |
 | Terminal của VS Code | Lỗi | Đúng, có sẵn trong danh sách |
 | Ô soạn code của VS Code | Đúng | Đúng |
 | Windows Terminal | Đúng | Đúng, không cần thêm |
 | Excel | Đúng | Đúng, không cần thêm |
-| Thanh địa chỉ Edge | Chưa thử | Đúng |
+| Thanh địa chỉ Edge | Chưa thử | Đúng, có sẵn trong danh sách |
 
-Ứng dụng khác chưa được thử, nhưng thêm vào danh sách được bằng phím tắt.
+Chrome, Firefox, Brave, Opera, Vivaldi và Cốc Cốc có sẵn trong danh sách nhưng chưa được thử. Ứng dụng khác thêm vào danh sách được bằng phím tắt.
 
 Không sửa được:
 
@@ -43,7 +45,7 @@ Mở VietnameseFix từ Start. Biểu tượng chữ V ngược hiện ở khay 
 - **Thêm hoặc bỏ ứng dụng:** mở ứng dụng đó rồi nhấn `Ctrl+Alt+Shift+V`. Nên nhấn trước khi gõ, đừng nhấn giữa một từ.
 - **Menu:** nhấp vào biểu tượng để thêm hoặc bỏ ứng dụng, tạm dừng, bật khởi động cùng Windows, hoặc thoát.
 
-Danh sách nằm ở `%APPDATA%\VietnameseFix\rules.json`, ban đầu có Discord và VS Code. Sửa file bằng tay thì phải mở lại chương trình.
+Danh sách nằm ở `%APPDATA%\VietnameseFix\rules.json`, ban đầu có Discord, VS Code và các trình duyệt phổ biến. Sửa file bằng tay thì phải mở lại chương trình.
 
 Phím chỉ được nhận khi ứng dụng trong danh sách ở phía trước. Không ghi phím ra file, không kết nối mạng.
 

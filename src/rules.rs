@@ -5,8 +5,20 @@ use std::{fs, io};
 
 use serde::{Deserialize, Serialize};
 
-/// Seen repeating or losing letters with the Windows keyboard. In VS Code it is the terminal.
-const DEFAULT: [&str; 2] = ["Discord.exe", "Code.exe"];
+/// Discord, the terminal of VS Code and, in Edge, ChatGPT were seen repeating or losing letters
+/// with the Windows keyboard. The other browsers show the same pages.
+const DEFAULT: [&str; 9] = [
+    "Discord.exe",
+    "Code.exe",
+    "msedge.exe",
+    "chrome.exe",
+    "firefox.exe",
+    "brave.exe",
+    "opera.exe",
+    "vivaldi.exe",
+    // Cốc Cốc.
+    "browser.exe",
+];
 
 #[derive(Debug, PartialEq, Serialize, Deserialize)]
 struct File {
@@ -92,11 +104,13 @@ mod tests {
         assert!(rules.contains("discord.EXE") && !broken);
         assert!(rules.toggle("Zalo.exe").unwrap());
         assert!(!rules.toggle("discord.exe").unwrap());
-        assert!(!rules.toggle("Code.exe").unwrap());
-        assert_eq!(Rules::load(path.clone()).0.apps, ["Zalo.exe"]);
+        let saved = Rules::load(path.clone()).0;
+        assert!(saved.contains("Zalo.exe") && !saved.contains("Discord.exe"));
 
         // An empty list stays empty instead of going back to Discord.
-        rules.toggle("Zalo.exe").unwrap();
+        for app in saved.apps {
+            assert!(!rules.toggle(&app).unwrap());
+        }
         assert!(Rules::load(path.clone()).0.apps.is_empty());
 
         fs::write(&path, "{ apps").unwrap();
