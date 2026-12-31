@@ -32,7 +32,7 @@ Không sửa được:
 
 ## Cài đặt
 
-Chưa có bản tải sẵn. Tự đóng gói theo mục [Build](#build), rồi chạy file trong `target\installer`. Không cần quyền admin. File chưa ký số nên Windows có thể cảnh báo.
+Tải file `setup.exe` ở [bản phát hành mới nhất](https://github.com/trandat1114/vietnamese-fix/releases/latest) rồi chạy. Cần Windows 10 hoặc 11 bản 64-bit. Không cần quyền admin. File chưa ký số nên Windows có thể cảnh báo.
 
 Cài bản mới đè lên bản cũ được, kể cả khi chương trình đang chạy. Gỡ trong Settings > Apps; danh sách ứng dụng của bạn được giữ lại.
 
@@ -71,3 +71,7 @@ Cần Rust và Visual Studio Build Tools (C++).
 Đóng gói bộ cài đặt cần Inno Setup 6 (`winget install JRSoftware.InnoSetup`):
 
     pwsh scripts/package.ps1
+
+## Giấy phép
+
+[MIT](LICENSE)
